@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>购买彩票</h2>
+<form method="post">
+  {% csrf_token %}
+  <div style="margin-bottom: 15px;">
+    <label>请选择号码（二选一）：</label><br>
+    <input type="radio" id="manual" name="number_type" value="manual" checked>
+    <label for="manual">手动输入（格式：1,2,3,4,5，逗号分隔，5个1-30的数字）</label><br>
+    <input type="radio" id="auto" name="number_type" value="auto">
+    <label for="auto">自动生成</label>
+  </div>
+  
+  <div id="manual_input" style="margin-bottom: 15px;">
+    <input type="text" name="numbers" placeholder="例如：1,5,10,20,25" style="width: 300px; padding: 8px;">
+  </div>
+  
+  <button type="submit" style="padding: 8px 16px; background: #00C851; color: white; border: none; border-radius: 4px;">
+    确认购买（10元/注）
+  </button>
+</form>
+
+<script>
+  // 切换手动/自动输入显示
+  document.getElementById('auto').addEventListener('change', function() {
+    document.getElementById('manual_input').style.display = 'none';
+  });
+  document.getElementById('manual').addEventListener('change', function() {
+    document.getElementById('manual_input').style.display = 'block';
+  });
+</script>
+{% endblock %}

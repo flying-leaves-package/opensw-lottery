@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>我的彩票记录</h2>
+{% if tickets %}
+  <table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr style="background: #f0f0f0;">
+      <th style="padding: 10px; text-align: left;">购买日期</th>
+      <th style="padding: 10px; text-align: left;">彩票号码</th>
+      <th style="padding: 10px; text-align: left;">开奖日期</th>
+      <th style="padding: 10px; text-align: left;">中奖状态</th>
+    </tr>
+    {% for t in tickets %}
+      <tr {% if t.is_winner %}style="background: #E8F5E9;"{% endif %}>
+        <td style="padding: 10px;">{{ t.purchase_date }}</td>
+        <td style="padding: 10px;">{{ t.numbers }}</td>
+        <td style="padding: 10px;">{{ t.draw.draw_date|default:"未开奖" }}</td>
+        <td style="padding: 10px;">
+          {% if t.is_winner %}
+            <span style="color: #00C851; font-weight: bold;">✅ 中奖（奖金：{{ t.prize_amount }}元）</span>
+          {% else %}
+            {% if t.draw %}❌ 未中奖{% else %}⏳ 等待开奖{% endif %}
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>您暂无彩票记录，请先<a href="{% url 'buy_ticket' %}">购买彩票</a>。</p>
+{% endif %}
+{% endblock %}
